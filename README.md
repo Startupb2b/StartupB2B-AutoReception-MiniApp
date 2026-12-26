@@ -1,4 +1,4 @@
-# StartupB2B AutoReception Mini App V0.2
+# StartupB2B AutoReception Mini App V0.3
 
 Mobile-first frontend package in a separate folder. APK #186, backend, bots, webhooks, Lockbox and cloud infrastructure were not changed.
 
@@ -6,7 +6,9 @@ Mobile-first frontend package in a separate folder. APK #186, backend, bots, web
 - Four-step mobile form with touch-friendly controls, responsive layout, safe-area support and progress indicator.
 - Vehicle make/model catalog with manual fallback for rare vehicles.
 - Required vehicle details, optional VIN/FRAME, issue, delivery method, location, date/time, phone and privacy consent.
-- Working address search links for Yandex Maps and Google Maps.
+- GPS location capture via the browser Geolocation API over HTTPS; address is optional when coordinates are available.
+- Coordinates are included as latitude/longitude and can open directly in Yandex Maps or Google Maps.
+- Clear permission, unavailable-signal and timeout guidance with retry.
 - Telegram WebApp ready/expand/fullscreen and sendData path for compatible keyboard-button launches.
 - Official MAX Bridge CDN, ready/closing confirmation/openLink; MAX API submit intentionally disabled until backend contract and signed initData validation are confirmed.
 - PWA manifest, icon, service worker for HTTPS hosting.
@@ -20,4 +22,4 @@ Mobile-first frontend package in a separate folder. APK #186, backend, bots, web
 5. The SVG icon is a temporary app mark, not the uploaded official raster avatar. Official avatar asset still needs to be added.
 
 ## Test
-Open from HTTPS on Android inside MAX and Telegram after hosting. file:// is not a valid Mini App test environment.
+Open from HTTPS on a phone inside MAX and Telegram. GPS requires HTTPS and the user's permission; browser file:// is not a valid Mini App test environment.
