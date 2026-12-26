@@ -1,0 +1,1 @@
+window.AUTORECEPTION_CONFIG={apiBaseUrl:"",apiPath:"/api/v1/requests",privacyConsentVersion:"1.0"};
