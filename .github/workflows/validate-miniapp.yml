@@ -1,0 +1,52 @@
+name: Validate AutoReception Mini App
+
+on:
+  push:
+    branches:
+      - work/complete-miniapp-integration
+    paths:
+      - "*.js"
+      - "index.html"
+      - ".github/workflows/validate-miniapp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check customer.js
+          node --check config.js
+          node --check catalog.js
+      - name: Check Mini App integration contract
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          app = Path('app.js').read_text()
+          customer = Path('customer.js').read_text()
+          html = Path('index.html').read_text()
+          config = Path('config.js').read_text()
+          required = {
+              'MAX signed header': 'X-MAX-INIT-DATA' in app,
+              'Telegram signed header': 'X-TELEGRAM-INIT-DATA' in app,
+              'customer status route': '/api/v1/requests/' in customer,
+              'customer chat route': '/messages' in customer,
+              'customer status panel': 'customerRequestStatus' in html,
+              'customer chat panel': 'customerChatMessages' in html,
+              'API endpoint configured': 'apiBaseUrl:' in config,
+              'direct submission stays disabled until deploy': 'directSubmissionEnabled: false' in config,
+          }
+          for name, ok in required.items():
+              print(('PASS ' if ok else 'FAIL ') + name)
+          if not all(required.values()):
+              raise SystemExit(1)
+          PY
